@@ -1,16 +1,25 @@
 <div class="wrap">
-  <header class="page-head">
-    <h1>Catalogue</h1>
-    <p>Nineteen standard tin boxes and tin cans, from a 50 ml paint tin to a 1 kg chemical box. Each comes in plain tinplate or lacquered. Tap a tin for photos and sizes.</p>
+  <header class="page-head page-head--tight">
+    <h1 class="h1-pair"><span class="label"><b>Catalogue</b> · Tin boxes &amp; tin cans, plain or lacquered</span><span class="d1">Tin boxes<br>&amp; tin cans.</span></h1>
   </header>
-  <div class="tabs" role="group" aria-label="Filter by use">
-    <button class="tab" type="button" data-u="all" aria-pressed="true">All</button>
-    <button class="tab" type="button" data-u="spice" aria-pressed="false">Spices &amp; food</button>
-    <button class="tab" type="button" data-u="paint" aria-pressed="false">Paints &amp; adhesives</button>
-    <button class="tab" type="button" data-u="chemical" aria-pressed="false">Dyes &amp; chemicals</button>
-    <button class="tab" type="button" data-u="general" aria-pressed="false">General purpose</button>
+  <div class="cat">
+    <aside class="cat-side">
+      <p class="label">Filter by use</p>
+      <div class="filters" role="group" aria-label="Filter by use">
+        <button class="tab" type="button" data-u="all" aria-pressed="true">All tins <span class="ct"></span></button>
+        <button class="tab" type="button" data-u="spice" aria-pressed="false">Spices &amp; food <span class="ct"></span></button>
+        <button class="tab" type="button" data-u="paint" aria-pressed="false">Paints &amp; adhesives <span class="ct"></span></button>
+        <button class="tab" type="button" data-u="chemical" aria-pressed="false">Dyes &amp; chemicals <span class="ct"></span></button>
+        <button class="tab" type="button" data-u="general" aria-pressed="false">General purpose <span class="ct"></span></button>
+      </div>
+      <div class="cat-help">
+        <p class="label">Not here?</p>
+        <p>Send a drawing or a sample tin. We make a sample first, and nothing goes into production until you approve it.</p>
+        <a class="btn" href="https://wa.me/919769655152" target="_blank" rel="noopener">WhatsApp us</a>
+      </div>
+    </aside>
+    <div class="grid" data-grid></div>
   </div>
-  <div class="grid" data-grid></div>
 </div>
 
 <dialog class="lightbox" id="lightbox" aria-label="Tin photos">
@@ -29,12 +38,13 @@
       </div>
     </div>
     <div class="lb-info">
-      <p class="mono" data-code></p>
+      <p data-code></p>
       <h2 data-name></h2>
       <dl class="lb-specs" data-specs></dl>
       <div class="lb-actions">
-        <a class="btn btn--red" data-wa href="#" target="_blank" rel="noopener">Ask for a price on WhatsApp</a>
-        <a class="btn" data-mail href="#">Email us</a>
+        <a class="btn" data-wa href="#" target="_blank" rel="noopener">Ask for a price on WhatsApp</a>
+        <a class="btn btn--ghost" data-mail href="#">Email us</a>
+        <a class="more" data-page href="catalogue.html">Full details &amp; all photos</a>
       </div>
     </div>
   </div>
