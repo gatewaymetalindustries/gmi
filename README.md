@@ -20,6 +20,9 @@ Edit a part (or the number in `make.py`), then run:
 
     python3 _build/make.py
 
+The build stamps `site.css` and the page scripts with `?v=<hash>`, so visitors get changes straight away.
+Modules imported from those scripts (`tinlib.js`, `art.js`, `data.js`) are not stamped: if you change one, also touch the script that imports it.
+
 ## Preview locally
 
     python3 -m http.server 8000

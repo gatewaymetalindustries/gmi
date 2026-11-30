@@ -104,6 +104,15 @@ FOOT = f'''<footer class="foot">
   </div>
 </footer>'''
 
+import hashlib
+def bust(html):
+    """Stamp local CSS/JS links with a hash of the file, so phones fetch a changed file
+    straight away instead of using a cached copy (GitHub Pages lets browsers keep files 10 min)."""
+    def tag(m):
+        f = root / m.group(2)
+        return f'{m.group(1)}="{m.group(2)}?v={hashlib.md5(f.read_bytes()).hexdigest()[:8]}"'
+    return re.sub(r'(href|src)="(site\.css|js/[\w-]+\.js)"', tag, html)
+
 for name, (title, desc, cur, three) in PAGES.items():
     body = (parts / name).read_text().replace('@@NEXT@@', (parts / '_next.html').read_text()).replace('<div class="grid" data-grid></div>', grid())
     main, scripts = body.split('<!--SCRIPTS-->')
@@ -152,5 +161,5 @@ for name, (title, desc, cur, three) in PAGES.items():
 </body>
 </html>
 '''
-    (root / name).write_text(html)
+    (root / name).write_text(bust(html))
     print('wrote', name)
