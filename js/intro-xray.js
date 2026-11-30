@@ -107,14 +107,33 @@ function init() {
     endCopy.style.pointerEvents = pp > 0.8 ? 'auto' : 'none';
   }
 
+  const tag = section.querySelector('.xray-tag');
   function resize() {
     const r = stage.getBoundingClientRect(); W = r.width; Hh = r.height;
     narrow = W / Hh < 0.9;
     renderer.setSize(W, Hh, false);
-    camera.aspect = W / Hh; camera.updateProjectionMatrix();
+    camera.aspect = W / Hh; camera.zoom = 1; camera.clearViewOffset();
+    if (narrow) fitPhone(r);
     svg.setAttribute('viewBox', `0 0 ${W} ${Hh}`);
   }
+  // Phones: scale and shift the picture so the exploded stack sits in the gap
+  // between the FIG. 1 label and the headline, whatever the screen's height.
+  function fitPhone(r) {
+    camera.position.set(2, 7.5, 84);
+    camera.lookAt(0, 1.8, 0);
+    camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+    const py = y => (-v3.set(0, y, 0).project(camera).y * 0.5 + 0.5) * Hh;
+    const y0 = py(H + 8.2 + 0.9), y1 = py(-3.4 - 0.9); // top of the cap, bottom of the base, with room for tilt and bob
+    const top = tag.getBoundingClientRect().bottom - r.top + 14;
+    const bottom = copy.getBoundingClientRect().top - r.top - 14;
+    if (bottom - top < 120) return;
+    const z = Math.min(1, (bottom - top) / (y1 - y0));
+    const mid = Hh / 2 + ((y0 + y1) / 2 - Hh / 2) * z;
+    camera.zoom = z;
+    camera.setViewOffset(W, Hh, 0, mid - (top + bottom) / 2, W, Hh);
+  }
   new ResizeObserver(resize).observe(stage); resize();
+  document.fonts?.ready.then(resize);
 
   let target = 0, p = 0;
   const readScroll = () => {

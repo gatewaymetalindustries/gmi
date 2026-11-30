@@ -232,7 +232,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .xray .intro-copy { color: var(--ink); }
 .xray .intro-copy h1, .xray .intro-copy .big { font-size: clamp(3.2rem, 7.6vw, 8rem); } /* leaves room for the exploded tin on the right */
 .xray .intro-copy .sub { opacity: .62; }
-@media (max-width: 760px) { .callouts .t2 { display: none; } .xray .scroll-hint { bottom: auto; top: 76px; } .xray .intro-copy h1, .xray .intro-copy .big { font-size: 3.4rem; } }
+@media (max-width: 760px) { .callouts .t2 { display: none; } .xray .scroll-hint { display: none; } .xray .intro-copy { right: var(--pad); } .xray .intro-copy h1, .xray .intro-copy .big { font-size: 3.4rem; } }
 .xray-tag { position: absolute; top: 96px; left: var(--pad); z-index: 3; font-family: var(--mono); font-size: 12px; color: var(--muted); display: grid; gap: 4px; }
 .xray-tag b { color: var(--red); font-weight: 500; }
 
