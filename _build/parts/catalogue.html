@@ -1,0 +1,43 @@
+<div class="wrap">
+  <header class="page-head">
+    <h1>Catalogue</h1>
+    <p>Nineteen standard tins, from a 50 ml paint tin to a 1 kg chemical box. Each comes in plain tinplate or lacquered. Tap a tin for photos and sizes.</p>
+  </header>
+  <div class="tabs" role="group" aria-label="Filter by use">
+    <button class="tab" type="button" data-u="all" aria-pressed="true">All</button>
+    <button class="tab" type="button" data-u="spice" aria-pressed="false">Spices &amp; food</button>
+    <button class="tab" type="button" data-u="paint" aria-pressed="false">Paints &amp; adhesives</button>
+    <button class="tab" type="button" data-u="chemical" aria-pressed="false">Dyes &amp; chemicals</button>
+    <button class="tab" type="button" data-u="general" aria-pressed="false">General purpose</button>
+  </div>
+  <div class="grid" data-grid></div>
+</div>
+
+<dialog class="lightbox" id="lightbox" aria-label="Tin photos">
+  <button class="lb-close" type="button" aria-label="Close">×</button>
+  <div class="lb">
+    <div class="lb-media">
+      <div class="lb-main">
+        <img src="" alt="">
+        <button class="lb-arrow lb-prev" type="button" aria-label="Previous photo">←</button>
+        <button class="lb-arrow lb-next" type="button" aria-label="Next photo">→</button>
+      </div>
+      <div class="lb-thumbs">
+        <button type="button" aria-label="Photo 1"><img src="" alt=""></button>
+        <button type="button" aria-label="Photo 2"><img src="" alt=""></button>
+        <button type="button" aria-label="Photo 3"><img src="" alt=""></button>
+      </div>
+    </div>
+    <div class="lb-info">
+      <p class="mono" data-code></p>
+      <h2 data-name></h2>
+      <dl class="lb-specs" data-specs></dl>
+      <div class="lb-actions">
+        <a class="btn btn--red" data-wa href="#" target="_blank" rel="noopener">Ask for a price on WhatsApp</a>
+        <a class="btn" data-mail href="#">Email us</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+<!--SCRIPTS-->
+<script type="module" src="js/catalogue.js"></script>

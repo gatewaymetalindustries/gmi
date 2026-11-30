@@ -1,24 +1,24 @@
 # gatewaymetalindustries.com
 
-Static site for Gateway Metal Industries, hosted on GitHub Pages (`CNAME`). No build step: edit the files and push.
+Static site for Gateway Metal Industries, hosted on GitHub Pages (`CNAME`).
 
-| File | What it is |
+| Path | What it is |
 | --- | --- |
-| `index.html`, `products.html`, `about.html`, `contact.html`, `404.html` | Pages. The header and footer are repeated in each, so change them everywhere. |
-| `assets/site.css` | All styles. Colours and fonts are the variables at the top. |
-| `assets/products.js` | **The catalogue.** Add or edit a tin here and it updates the catalogue, viewer, quote list and 3D picker. |
-| `assets/site.js` | Menu, quote list (saved in the visitor's browser), toast messages. |
-| `assets/catalogue.js` | Catalogue filters, photo viewer, quote tray. |
-| `assets/contact.js` | Quote form → opens WhatsApp or email with the request filled in. |
-| `assets/tin3d.js` | 3D tin on the home page (three.js from jsDelivr). Falls back to a photo if WebGL is unavailable. |
-| `img/p/sm`, `img/p/lg` | Product photos, 720 px and 1400 px JPEGs. Name them `<img number>.<1-3>.jpg`. |
-| `img/gmi.svg` | Logo. |
+| `index.html` | Home: the exploded-view gold tin (3D, assembles on scroll), then links to every page. |
+| `catalogue.html` | All 19 standard tins with filters and a photo lightbox. |
+| `process.html` | How a tin is made, and how orders work. |
+| `about.html`, `contact.html`, `404.html` | The rest. |
+| `site.css` | All styles. |
+| `js/data.js` | **The catalogue.** Add or edit a tin here. |
+| `js/intro-xray.js`, `js/tinlib.js`, `js/art.js` | The 3D tin on the home page (three.js from jsDelivr). |
+| `img/p/sm`, `img/p/lg` | Product photos, 720 px and 1400 px JPEGs, named `<img number>.<1-3>.jpg`. |
 
-## Adding a product
+## Editing
 
-1. Export 3 photos and save them as `img/p/sm/20.1.jpg` … `20.3.jpg` (720 px wide) and `img/p/lg/20.1.jpg` … (1400 px).
-   On a Mac: `sips -Z 720 -s format jpeg -s formatOptions 74 photo.png --out img/p/sm/20.1.jpg`
-2. Add a line to `assets/products.js` with `img: 20`.
+The pages are assembled from `_build/parts/` by `_build/make.py`, which holds the shared header, footer and the phone number.
+Edit a part (or the number in `make.py`), then run:
+
+    python3 _build/make.py
 
 ## Preview locally
 
