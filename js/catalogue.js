@@ -7,11 +7,7 @@ const photo = (p, v, size = 'lg') => `img/p/${size}/${p.img}.${v}.jpg`;
 // lid types shown only where the photos make them certain
 const lidOf = p => p.use === 'paint' ? 'Lever lid' : (p.id === 'gmi-02' || p.id === 'gmi-04') ? 'Slip lid' : null;
 
-grid.innerHTML = PRODUCTS.map(p => `
-  <button class="card" type="button" data-id="${p.id}" data-use="${p.use}" aria-label="View photos of ${p.name}">
-    <span class="card-img"><img src="${photo(p, 1, 'sm')}" alt="" loading="lazy" width="540" height="720"></span>
-    <span class="card-body"><b>${p.name}</b><span class="mono">${fmtDims(p)}</span><small>${USES[p.use]}${p.fill ? ' · ' + p.fill : ''}</small></span>
-  </button>`).join('');
+// the cards are written into catalogue.html by _build/make.py
 
 // filters
 document.querySelectorAll('[data-u]').forEach(b => b.addEventListener('click', () => {

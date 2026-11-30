@@ -10,23 +10,71 @@ PHONE_SHOWN = '+91 97696 55152'
 
 PAGES = {
   # file: (title, description, nav item, uses the 3D intro)
-  'index.html':     ('Gateway Metal Industries — Tin crafters since 1975', 'Tinplate containers for spices, paints and chemicals, made in Mumbai since 1975. 19 standard tins from 50 ml to 1 kg, and any size to order.', None, True),
-  'catalogue.html': ('Catalogue — Gateway Metal Industries', '19 standard tins from 50 ml to 1 kg: cookie tins, curry powder boxes, paint tins and chemical boxes.', 'Catalogue', False),
-  'process.html':   ('Process — Gateway Metal Industries', 'How a Gateway tin is made, from sheet to cap, and how we take orders: enquiry, quote, sample, production, dispatch.', 'Process', False),
-  'about.html':     ('About — Gateway Metal Industries', 'A family tin maker since 1975, from Lower Parel to Taloja MIDC.', 'About', False),
-  'contact.html':   ('Contact — Gateway Metal Industries', 'WhatsApp, call or email us for a quote. A87, MIDC Taloja, Panvel, Maharashtra 410208.', 'Contact', False),
+  'index.html':     ('Tin Box & Tin Can Manufacturer in Mumbai — Gateway Metal Industries',
+                     'Tin box, tin can and metal container manufacturer in Mumbai since 1975. Spice, paint, chemical and cookie tins from 50 ml to 1 kg, or any size to order.', None, True),
+  'catalogue.html': ('Tin Boxes & Tin Cans Catalogue — Gateway Metal Industries, Mumbai',
+                     '19 standard tin boxes and tin cans, 50 ml to 1 kg: curry powder tins, paint and adhesive tins, dye and chemical boxes, cookie tins and rectangular metal boxes.', 'Catalogue', False),
+  'process.html':   ('How Tin Containers Are Made & How to Order — Gateway Metal Industries',
+                     'How we make tin boxes and tin cans at our works in Taloja MIDC, Navi Mumbai, from tinplate sheet to cap, and how bulk orders work: enquiry, quote, sample, production, dispatch.', 'Process', False),
+  'about.html':     ('About — Tin Box Makers in Mumbai since 1975 | Gateway Metal Industries',
+                     'A family tin box and tin container manufacturer since 1975, from a workshop in Lower Parel, Mumbai to our works in Taloja MIDC, Navi Mumbai.', 'About', False),
+  'contact.html':   ('Contact — Tin Container Manufacturer, Taloja MIDC, Navi Mumbai | Gateway',
+                     'Get a quote for tin boxes, tin cans and metal containers. WhatsApp or call +91 97696 55152, or visit A87, MIDC Taloja, Panvel, Maharashtra 410208.', 'Contact', False),
   '404.html':       ('Page not found — Gateway Metal Industries', 'This page does not exist.', None, False),
 }
 MARK = '<svg viewBox="120 398 1022 405" fill="currentColor" aria-hidden="true"><path d="M127 492 215 403H515L448 490H253L213 530V672L253 713H418V645H290L350 569H510V798H215L127 712Z"/><path d="M550 403H653L784 584 913 403H1005V798H915V548L780 733 640 545V798H550Z"/><path d="M1045 403H1133L1045 495Z"/><path d="M1045 525 1137 430V798H1045Z"/></svg>'
 WA = f'https://wa.me/{PHONE}'
 
-ORG = f'''<script type="application/ld+json">
-{{"@context":"https://schema.org","@type":"Organization","name":"Gateway Metal Industries","url":"{SITE}","logo":"{SITE}img/og.png","foundingDate":"1975",
-"founder":{{"@type":"Person","name":"Ismail Sulemanji Patrawala"}},
-"address":{{"@type":"PostalAddress","streetAddress":"A87, MIDC Taloja","addressLocality":"Panvel","addressRegion":"Maharashtra","postalCode":"410208","addressCountry":"IN"}},
-"contactPoint":{{"@type":"ContactPoint","telephone":"+{PHONE[:2]}-{PHONE[2:7]}-{PHONE[7:]}","email":"sales@gatewaymetalindustries.com","contactType":"sales","availableLanguage":["English","Hindi"]}}}}
-</script>
-'''
+BIZ = '''{"@type":"LocalBusiness","@id":"%s#business","name":"Gateway Metal Industries","alternateName":"GMI",
+"description":"Tin box, tin can and metal container manufacturer in Mumbai since 1975: spice tins, paint and adhesive tins, dye and chemical boxes, cookie tins and custom tinplate packaging.",
+"url":"%s","logo":"%simg/og.png","image":"%simg/og.png","telephone":"+91-%s-%s","email":"sales@gatewaymetalindustries.com",
+"foundingDate":"1975","founder":{"@type":"Person","name":"Ismail Sulemanji Patrawala"},
+"address":{"@type":"PostalAddress","streetAddress":"A87, MIDC Taloja","addressLocality":"Panvel","addressRegion":"Maharashtra","postalCode":"410208","addressCountry":"IN"},
+"hasMap":"https://maps.google.com/?q=Gateway+Metal+Industries,+A87,+MIDC+Taloja,+Panvel,+Maharashtra+410208",
+"areaServed":{"@type":"Country","name":"India"},
+"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"18:00"},
+"knowsAbout":["Tin boxes","Tin cans","Metal containers","Tinplate packaging","Spice tins","Paint tins","Chemical tins","Cookie tins"]}''' % (SITE, SITE, SITE, SITE, PHONE[2:7], PHONE[7:])
+
+def ld(name, page):
+    """Structured data for Google: the business (home, contact) and a breadcrumb trail (inner pages)."""
+    graph = []
+    if name in ('index.html', 'contact.html'):
+        graph.append(BIZ)
+    if name == 'index.html':
+        graph.append('{"@type":"WebSite","@id":"%s#site","url":"%s","name":"Gateway Metal Industries","publisher":{"@id":"%s#business"}}' % (SITE, SITE, SITE))
+    elif name != '404.html':
+        graph.append('{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"%s"},'
+                     '{"@type":"ListItem","position":2,"name":"%s","item":"%s%s"}]}' % (SITE, page, SITE, name))
+    if not graph:
+        return ''
+    return '<script type="application/ld+json">\n{"@context":"https://schema.org","@graph":[\n' + ',\n'.join(graph) + ']}\n</script>\n'
+
+# The catalogue grid is written into catalogue.html (not drawn by JS) so search engines see every tin.
+import json, re, html as H
+def products():
+    src = (root / 'js' / 'data.js').read_text()
+    uses = dict(re.findall(r"^\s+(\w+): '([^']+)'", src[src.index('USES'):src.index('};')], re.M))
+    rows = re.findall(r'^\s*(\{ id:.*\})\s*,?\s*$', src, re.M)
+    items = [json.loads(re.sub(r"(\w+):", r'"\1":', r.replace("'", '"'))) for r in rows]
+    return uses, items
+
+def dims(p):
+    d = [f'{x:g}' for x in p['dims']]
+    return f'Ø {d[0]} × {d[1]} cm' if len(d) == 2 else ' × '.join(d) + ' cm'
+
+def grid():
+    uses, items = products()
+    cards = []
+    for p in items:
+        n = H.escape(p['name'])
+        extra = f" · {p['fill']}" if p.get('fill') else ''
+        cards.append(
+            f'  <button class="card" type="button" data-id="{p["id"]}" data-use="{p["use"]}" aria-label="View photos of {n}">\n'
+            f'    <span class="card-img"><img src="img/p/sm/{p["img"]}.1.jpg" alt="{n}, tinplate, made by Gateway Metal Industries" loading="lazy" width="540" height="720"></span>\n'
+            f'    <span class="card-body"><b>{n}</b><span class="mono">{dims(p)}</span><small>{H.escape(uses[p["use"]])}{extra}</small></span>\n'
+            f'  </button>')
+    assert len(cards) == 19, len(cards)
+    return '<div class="grid" data-grid>\n' + '\n'.join(cards) + '\n</div>'
 
 def nav(cur):
     link = lambda name, href: f'<a href="{href}"' + (' aria-current="page"' if name == cur else '') + f'>{name}</a>'
@@ -57,7 +105,7 @@ FOOT = f'''<footer class="foot">
 </footer>'''
 
 for name, (title, desc, cur, three) in PAGES.items():
-    body = (parts / name).read_text().replace('@@NEXT@@', (parts / '_next.html').read_text())
+    body = (parts / name).read_text().replace('@@NEXT@@', (parts / '_next.html').read_text()).replace('<div class="grid" data-grid></div>', grid())
     main, scripts = body.split('<!--SCRIPTS-->')
     url = SITE if name == 'index.html' else SITE + name
     lost = name == '404.html'
@@ -91,7 +139,7 @@ for name, (title, desc, cur, three) in PAGES.items():
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200..600&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="site.css">
 <script>document.documentElement.classList.add('js')</script>
-{ORG if name == 'index.html' else ''}{'<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" } }</script>' if three else ''}
+{ld(name, cur)}{'<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" } }</script>' if three else ''}
 </head>
 <body>
 {nav(cur)}
